@@ -244,67 +244,78 @@ Grade No Longer Possible
 const grades = [
 {
 grade:"A",
-points:373,
+minPoints:373,
+maxPoints:461,
 drafts:"bothS",
 paper:["Excellent"]
 },
 {
 grade:"A-",
-points:328,
+minPoints:328,
+maxPoints:373,
 drafts:"bothS",
 paper:["Excellent"]
 },
 {
 grade:"B+",
-points:309,
+minPoints:309,
+maxPoints:328,
 drafts:"oneS",
 paper:["Proficient","Excellent"]
 },
 {
 grade:"B",
-points:287,
+minPoints:287,
+  maxPoints: 309,
 drafts:"oneS",
 paper:["Proficient"]
 },
 {
 grade:"B-",
-points:264,
+minPoints:264,
+  maxPoints: 287,
 drafts:"oneS",
 paper:["Proficient"]
 },
 {
 grade:"C+",
-points:250,
+minPoints:250,
+  maxPoints: 264,
 drafts:"bothU",
 paper:["Developing","Proficient","Excellent"]
 },
 {
 grade:"C",
-points:233,
+minPoints:233,
+  maxPoints: 250,
 drafts:"bothU",
 paper:["Developing"]
 },
 {
 grade:"C-",
-points:216,
+minPoints:216,
+  maxPoints: 233,
 drafts:"bothU",
 paper:["Developing"]
 },
 {
 grade:"D+",
-points:184,
+minPoints:184,
+  maxPoints: 216,
 drafts:"bothU",
 paper:["Developing","Proficient","Excellent"]
 },
 {
 grade:"D",
-points:167,
+minPoints:167,
+  maxPoints: 184,
 drafts:"bothU",
 paper:["Needs Improvement"]
 },
 {
 grade:"F",
-points:0,
+minPoints:0,
+  maxPoints: 167,
 drafts:"any",
 paper:["Any"]
 }
@@ -423,7 +434,8 @@ const attainable = [];
 for(const g of grades){
 
 const enoughPotential =
-(points + remainingTotal) >= g.points;
+(points + remainingTotal) >= g.minPoints &&
+(points + remainingTotal) <g.maxPoints  ;
 
 const draftOK =
 draftPossible(g.drafts,draft1,draft2);
