@@ -455,7 +455,7 @@ const highestObj =
 grades.find(g => g.grade===highest);
 
 let needed =
-Math.max(0, highestObj.points - points);
+Math.max(0, highestObj.minPoints - points);
 
 let draftRequirement = "";
 let paperRequirement = "";
@@ -485,7 +485,7 @@ document.getElementById("highestGradeCard").innerHTML = `
 <h3>${highest}</h3>
 
 <strong>Minimum Course Engagement Points:</strong>
-${highestObj.points}<br><br>
+${highestObj.minPoints}<br><br>
 
 <strong>Additional Points Needed:</strong>
 ${needed}<br><br>
@@ -578,7 +578,7 @@ else{
 
 row.innerHTML = `
 <td>${g.grade}</td>
-<td>${g.points}+</td>
+<td>${g.minPoints}+</td>
 <td>${draftText}</td>
 <td>${paperText}</td>
 `;
