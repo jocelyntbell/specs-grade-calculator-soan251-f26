@@ -35,7 +35,7 @@
 'use strict';
 const gradeOrder=['A','A-','B+','B','B-','C+','C','C-','D+','D','F'];
 const thresholds=[['A',373],['A-',328],['B+',309],['B',287],['B-',264],['C+',250],['C',233],['C-',216],['D+',184],['D',167],['F',0]];
-const ranges=['373–460','328 to <373','309 to <328','287 to <309','264 to <287','250 to <264','233 to <250','216 to <233','184 to <216','167 to <184','<167'];
+const ranges=['373+','328+','309+','287+','264+','250+','233+','216+','184+','167+','<167'];
 function pointsCap(points){for(const [grade,min] of thresholds){if(points>=min)return grade;}return 'F';}
 function draftCap(d1,d2){const a=d1==='Not Graded Yet'?'Satisfactory':d1;const b=d2==='Not Graded Yet'?'Satisfactory':d2;if(a==='Satisfactory'&&b==='Satisfactory')return 'A';if(a==='Satisfactory'||b==='Satisfactory')return 'B+';return 'C+';}
 function paperCap(p){return ({'Not Graded Yet':'A','Excellent':'A','Proficient':'B+','Developing':'C+','Needs Improvement':'D'})[p]||'F';}
